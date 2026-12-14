@@ -33,15 +33,6 @@ export default function EVValueChainOnlyApp() {
       <main className="ev-chain-only-workspace">
         <div className="ev-chain-only-content">
           <StageValueChainSection data={dataset} />
-          <footer className="page-footer">
-            <div>
-              <strong>Asian Transport Observatory</strong>
-              <span>EV value chain</span>
-            </div>
-            <p>
-              Source: UN Comtrade annual bilateral trade data, 2022–2024.
-            </p>
-          </footer>
         </div>
       </main>
     </div>

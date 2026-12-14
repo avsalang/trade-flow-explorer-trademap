@@ -1526,7 +1526,7 @@ export function StageValueChainSection({ data }) {
             </div>
           </div>
         </div>
-        <footer className="stage-chain-footer">
+        <div className="stage-chain-footer" role="group" aria-label="Trade totals by stage">
           <span>
             Band width: share of stage {reportingNoun} · Values: current US$
           </span>
@@ -1539,7 +1539,7 @@ export function StageValueChainSection({ data }) {
               </span>
             ))}
           </div>
-        </footer>
+        </div>
       </article>
     </section>
   );
@@ -2440,20 +2440,6 @@ export default function EVValueChainApp() {
           </div>
 
           <StageValueChainSection data={stageDataset} />
-
-          <footer className="page-footer">
-            <div>
-              <strong>Asian Transport Observatory</strong>
-              <span>
-                Source: UN Comtrade API · importer-reported values in current
-                US$
-              </span>
-            </div>
-            <p>
-              Missing observations are not treated as zero. “Exports” refer
-              only to supplier shipments into covered importing markets.
-            </p>
-          </footer>
         </div>
       </main>
     </div>

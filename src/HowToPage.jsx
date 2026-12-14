@@ -159,7 +159,7 @@ export default function HowToPage() {
   }, []);
 
   return (
-    <GuidanceShell footer="Sources: ITC Trade Map and United Nations Comtrade annual merchandise trade data.">
+    <GuidanceShell>
       <div className="page howto-page">
         <header className="howto-heading">
           <h1>How to use the explorer</h1>

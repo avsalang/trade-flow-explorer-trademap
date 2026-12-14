@@ -3497,15 +3497,6 @@ export default function TradeExplorerApp() {
             <div className="empty-state">No trend data available.</div>
             )}
           </div>
-
-          <footer className="page-footer">
-            <div>
-              <strong>Asian Transport Observatory</strong>
-              <span>
-                Source: {dataset.meta?.source || "ITC Trade Map"}. Annual {reportingMode} by Asia-Pacific reporting economies with worldwide partners, in current US$. Direct and mirror estimates are identified in the route table.
-              </span>
-            </div>
-          </footer>
           </>
           )}
         </div>

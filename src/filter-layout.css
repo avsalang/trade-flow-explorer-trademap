@@ -994,9 +994,6 @@
 .howto-figure .howto-highlight b,
 .howto-figure figcaption b { background: #154878; }
 .howto-step .howto-reading-guide { padding-inline: 0; }
-.page-footer { border-radius: 0; box-shadow: none; }
-
-
 
 .guidance-shell :is(.about-panel p, .howto-heading p, .howto-step p, .howto-definition-group dd),
 .app-shell :is(.stage-method-note, .stage-overview-intro p, .hhi-info-content p, .trend-method-note, .sankey-basis-note) {
