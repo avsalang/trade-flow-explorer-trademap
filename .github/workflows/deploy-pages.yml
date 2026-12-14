@@ -39,6 +39,24 @@ jobs:
         env:
           VITE_BASE_PATH: ${{ vars.VITE_BASE_PATH }}
 
+      # Pin the comparison so subsequent pushes to the preview branch cannot change the live release.
+      - name: Check out sidebar-preview
+        uses: actions/checkout@v4
+        with:
+          ref: 5d2d36098c2b5c9ef01b45acb87d6d6ee9d2f876
+          path: preview-source
+          persist-credentials: false
+
+      - name: Build sidebar comparison at /preview/
+        working-directory: preview-source
+        env:
+          SITE_BASE: ${{ vars.VITE_BASE_PATH }}
+        run: |
+          npm ci
+          base="${SITE_BASE:-/${GITHUB_REPOSITORY#*/}}"
+          VITE_BASE_PATH="${base%/}/preview/" npm run build:pages
+          mv dist ../dist/preview
+
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
