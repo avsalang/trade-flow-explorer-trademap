@@ -3214,17 +3214,6 @@ export default function TradeExplorerApp() {
                   analysisView === "snapshot" ? "trade snapshot" : "trends"
                 }`}
               </h1>
-              {analysisView === "snapshot" ? (
-                <p>
-                  {selectedProductLabel} · {year} · {countryEconomy
-                    ? `${countryEconomy.name} reporting`
-                    : `${analysis.reporters} reporting economies`} · {mirrorCoverageText} · Reporters: Asia-Pacific · Partners: Worldwide
-                </p>
-              ) : (
-                <p>
-                  {selectedProductLabel} · {trendStartYear}–{trendEndYear}{countryEconomy ? ` · ${countryEconomy.name} reporting` : " · economies with complete annual data"} · Reporters: Asia-Pacific · Partners: Worldwide
-                </p>
-              )}
             </div>
           </header>
 

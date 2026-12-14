@@ -24,7 +24,7 @@ export default function GuidanceShell({ children, footer }) {
           <footer className="page-footer guidance-footer">
             <div>
               <strong>Asian Transport Observatory</strong>
-              <span>ATO Trade Intelligence</span>
+              <span>ATO Electric Vehicle International Trade Atlas</span>
             </div>
             <p>{footer}</p>
           </footer>

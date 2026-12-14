@@ -325,7 +325,7 @@ button {
   margin-top: 32px;
 }
 
-.about-panel h3 {
+.about-panel h2 {
   margin: 0 0 16px;
   color: var(--slate-900);
   font-size: 20px;
@@ -412,6 +412,7 @@ button {
 }
 
 .howto-figure {
+  container-type: inline-size;
   margin: 0;
   padding: 24px;
   border-bottom: 1px solid var(--slate-200);
@@ -472,7 +473,8 @@ button {
   display: block;
   color: inherit;
   line-height: 1;
-  transform: translateY(-1px);
+  font-size: inherit !important;
+  text-box: trim-both cap alphabetic;
 }
 
 .howto-figure figcaption {
@@ -482,7 +484,7 @@ button {
   margin-top: 16px;
 }
 
-.howto-figure figcaption span {
+.howto-figure figcaption > span {
   display: grid;
   grid-template-columns: 27px minmax(0, 1fr);
   gap: 8px;
@@ -505,6 +507,45 @@ button {
   font-weight: 650;
   line-height: 1;
   text-align: center;
+}
+
+.howto-step p, .howto-heading p, .howto-definition-group dd {
+  text-align: justify;
+}
+
+/* Place guide markers outside the highlighted controls and chart labels. */
+.howto-figure .howto-highlight b {
+  left: 0;
+  top: 0;
+  transform: translate(-100%, -50%);
+}
+
+.howto-step:not([id]) .howto-highlight:nth-of-type(3) b {
+  left: auto;
+  right: 0;
+  transform: translate(100%, -50%);
+}
+
+.howto-step:not([id]) .howto-highlight:nth-of-type(4) b {
+  top: 100%;
+}
+
+/* Leave space between adjacent markers as the screenshots scale down. */
+@container (max-width: 960px) {
+  .howto-figure .howto-highlight b {
+    width: clamp(16px, 3cqi, 26px);
+    height: clamp(16px, 3cqi, 26px);
+    font-size: clamp(10px, 1.8cqi, 15px);
+    border-width: 1px;
+  }
+
+  :is(#guide-snapshot, #guide-value-chain) .howto-highlight:nth-of-type(3) b {
+    top: 20%;
+  }
+}
+
+@media (max-width: 720px) {
+  .howto-step .howto-figure { padding-inline: 18px; }
 }
 
 .howto-definitions {
@@ -590,7 +631,7 @@ button {
 }
 
 .howto-tab-section {
-  scroll-margin-top: 24px;
+  scroll-margin-top: calc(var(--header-height) + 16px);
 }
 
 .howto-reading-guide {
@@ -624,10 +665,6 @@ button {
     padding: 18px;
   }
 
-  .about-panel p {
-    text-align: left;
-  }
-
   .howto-page {
     width: calc(100% - 24px);
     padding: 24px 0 36px;
@@ -640,17 +677,6 @@ button {
   .howto-definition-group dl {
     padding-right: 16px;
     padding-left: 16px;
-  }
-
-  .howto-highlight {
-    border-width: 2px;
-  }
-
-  .howto-highlight b {
-    top: -12px;
-    left: -12px;
-    width: 25px;
-    height: 25px;
   }
 
   .howto-definition-group dl > div {
