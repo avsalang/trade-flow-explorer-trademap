@@ -6,6 +6,8 @@ const EVValueChainApp = lazy(() => import("./EVValueChainOnlyApp.jsx"));
 const AboutPage = lazy(() => import("./AboutPage.jsx"));
 const HowToPage = lazy(() => import("./HowToPage.jsx"));
 
+const PLATFORM_TITLE = "Electric Vehicle International Trade Atlas (EVITA)";
+
 const MODULES = {
   about: { hash: "#/about", title: "About", icon: Info },
   howto: { hash: "#/how-to", title: "How to", icon: BookOpen },
@@ -43,7 +45,7 @@ export default function App() {
   }, []);
 
   useEffect(() => {
-    document.title = `${MODULES[activeModule].title} | ATO Electric Vehicle International Trade Atlas`;
+    document.title = `${MODULES[activeModule].title} | ${PLATFORM_TITLE}`;
   }, [activeModule]);
 
   return (
@@ -56,7 +58,7 @@ export default function App() {
             width="178"
             height="53"
           />
-          <span>Electric Vehicle International Trade Atlas</span>
+          <span>{PLATFORM_TITLE}</span>
         </div>
       </header>
       <aside className="sidebar">

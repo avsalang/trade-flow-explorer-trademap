@@ -29,7 +29,7 @@ export default function AboutPage() {
           <section>
             <h2>Overview</h2>
             <p>
-              The ATO Electric Vehicle International Trade Atlas (EVITA) brings together two
+              The Electric Vehicle International Trade Atlas (EVITA) brings together two
               complementary views of international merchandise trade. The EVITA tool examines
               trade reported by Asia-Pacific economies with partners worldwide. It presents
               global trade across five stages, from extraction through electric vehicles and
