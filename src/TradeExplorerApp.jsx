@@ -2966,21 +2966,10 @@ export default function TradeExplorerApp() {
 
   return (
     <div className="app-shell">
-      <header className="top-header">
-        <div className="top-header-content">
-          <div className="top-header-logo">
-            <img
-              src={assetUrl("ato-observatory-logo.svg")}
-              alt="Asian Transport Observatory"
-            />
-          </div>
-        </div>
-      </header>
-
       <main className="workspace">
         <section
           className={`filter-bar filter-bar--${analysisView}${filtersOpen ? " filter-bar--open" : ""}`}
-          aria-label="Trade dashboard filters"
+          aria-label="Transport product trade filters"
         >
           <button
             type="button"
@@ -2989,15 +2978,18 @@ export default function TradeExplorerApp() {
             aria-expanded={filtersOpen}
           >
             <span>
-              <strong>Filters</strong>
+              <strong>
+                Filters · {analysisView === "snapshot" ? year : `${trendStartYear}–${trendEndYear}`}
+              </strong>
               <small>
-                {selectedProductLabel} · {reportingMode === "exports" ? "Exporter-reported" : "Importer-reported"} · {analysisView === "snapshot" ? year : `${trendStartYear}–${trendEndYear}`} · {countryEconomy?.name || "All Asia-Pacific reporters"}
+                {selectedProductLabel}
+                <br />
+                {countryEconomy?.name || "All Asia-Pacific reporters"} · {reportingMode}
               </small>
             </span>
             <ChevronDown size={16} />
           </button>
           <div className="filter-section filter-section--scope">
-            <span className="filter-section__label">Scope</span>
           <ProductMultiSelect
             groups={productGroups}
             productGroups={dataset.productGroups || []}
@@ -3058,7 +3050,6 @@ export default function TradeExplorerApp() {
           </div>
 
           <div className="filter-section filter-section--display">
-            <span className="filter-section__label">Time and display</span>
           <div className="analysis-mode-filter" aria-label="Analysis mode">
             <span>View</span>
             <div>
@@ -3214,17 +3205,6 @@ export default function TradeExplorerApp() {
                   analysisView === "snapshot" ? "trade snapshot" : "trends"
                 }`}
               </h1>
-              {analysisView === "snapshot" ? (
-                <p>
-                  {selectedProductLabel} · {year} · {countryEconomy
-                    ? `${countryEconomy.name} reporting`
-                    : `${analysis.reporters} reporting economies`} · {mirrorCoverageText} · Reporters: Asia-Pacific · Partners: Worldwide
-                </p>
-              ) : (
-                <p>
-                  {selectedProductLabel} · {trendStartYear}–{trendEndYear}{countryEconomy ? ` · ${countryEconomy.name} reporting` : " · economies with complete annual data"} · Reporters: Asia-Pacific · Partners: Worldwide
-                </p>
-              )}
             </div>
           </header>
 

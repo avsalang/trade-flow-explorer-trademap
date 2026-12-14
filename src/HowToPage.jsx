@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import GuidanceShell, { assetUrl } from "./GuidanceShell.jsx";
 
 function AnnotatedScreenshot({ src, alt, callouts }) {
@@ -55,31 +56,31 @@ function DefinitionGroups({ groups }) {
 }
 
 const NAVIGATION_CALLOUTS = [
-  { marker: "A", label: "Choose an analysis page from the navigation panel.", left: "0.6%", top: "3%", width: "13.8%", height: "94%" },
-  { marker: "B", label: "Select a product, product group or combination of compatible HS codes.", left: "23.1%", top: "28.5%", width: "36.7%", height: "18%" },
-  { marker: "C", label: "Choose an Asia-Pacific reporting economy and whether the importer or exporter reported the trade.", left: "60%", top: "28.5%", width: "37.7%", height: "18%" },
-  { marker: "D", label: "Choose a snapshot year or a trend period. Route limits apply to the map and table.", left: "22.8%", top: "50%", width: "57.1%", height: "17%" },
+  { marker: "A", label: "Switch between Transport products and EV value chain.", left: "0.90%", top: "51.90%", width: "13.50%", height: "24.70%" },
+  { marker: "B", label: "Select a product, product group or combination of compatible HS codes.", left: "16.79%", top: "21.56%", width: "37.89%", height: "15.58%" },
+  { marker: "C", label: "Choose an Asia-Pacific reporting economy and whether the importer or exporter reported the trade.", left: "55.37%", top: "21.56%", width: "42.84%", height: "15.58%" },
+  { marker: "D", label: "Choose a snapshot year or a trend period. Route limits apply to the map and table.", left: "16.79%", top: "38.70%", width: "62.49%", height: "15.58%" },
 ];
 
 const SNAPSHOT_CALLOUTS = [
-  { marker: "A", label: "Read total reported trade and partner concentration for the current selection.", left: "1.5%", top: "12.2%", width: "97.2%", height: "15.6%" },
-  { marker: "B", label: "Switch between the route map and table. Both follow the Routes shown setting.", left: "1.5%", top: "29.7%", width: "97.2%", height: "5%" },
-  { marker: "C", label: "Select an economy to focus on its connections. Reset the map before choosing another.", left: "1.5%", top: "38%", width: "97.2%", height: "61.5%" },
-  { marker: "D", label: "Use the map key to interpret node roles, routes and values.", left: "2.4%", top: "71%", width: "19.8%", height: "27.4%" },
+  { marker: "A", label: "Read total reported trade and partner concentration for the current selection.", left: "2.11%", top: "8.19%", width: "95.78%", height: "10.52%" },
+  { marker: "B", label: "Switch between the route map and table. Both follow the Routes shown setting.", left: "2.11%", top: "19.41%", width: "11.60%", height: "5.42%" },
+  { marker: "C", label: "Select an economy to focus on its connections. Reset the map before choosing another.", left: "2.11%", top: "25.65%", width: "95.78%", height: "72.56%" },
+  { marker: "D", label: "Use the map key to interpret node roles, routes and values.", left: "3.09%", top: "72.55%", width: "22.55%", height: "24.24%" },
 ];
 
 const TRENDS_CALLOUTS = [
-  { marker: "A", label: "Check reporting coverage across the selected period.", left: "1.4%", top: "9%", width: "97.2%", height: "8.6%" },
-  { marker: "B", label: "Compare the endpoints for trade value, growth and concentration.", left: "1.4%", top: "18.8%", width: "97.2%", height: "9.4%" },
-  { marker: "C", label: "Follow annual trade value and select a point for the exact figure.", left: "1.4%", top: "29.5%", width: "97.2%", height: "29.9%" },
-  { marker: "D", label: "Compare partner shares and changes in the HHI concentration measure.", left: "1.4%", top: "60.7%", width: "97.2%", height: "34.2%" },
+  { marker: "A", label: "Check reporting coverage across the selected period.", left: "2.11%", top: "11.97%", width: "95.78%", height: "7.36%" },
+  { marker: "B", label: "Compare the latest annual change, compound annual growth and change in HHI.", left: "2.11%", top: "20.48%", width: "95.78%", height: "7.70%" },
+  { marker: "C", label: "Follow annual trade value and select a point for the exact figure.", left: "2.11%", top: "29.32%", width: "95.78%", height: "30.52%" },
+  { marker: "D", label: "Compare partner shares and changes in the HHI concentration measure.", left: "2.11%", top: "60.99%", width: "95.78%", height: "34.48%" },
 ];
 
 const VALUE_CHAIN_CALLOUTS = [
-  { marker: "A", label: "Choose the year, material focus and reporting basis.", left: "56.5%", top: "4.6%", width: "41.4%", height: "6.7%" },
-  { marker: "B", label: "Read the chart from material scope through the five trade stages to end users.", left: "2%", top: "20.4%", width: "96%", height: "8.4%" },
-  { marker: "C", label: "Follow the named bilateral relationships; remaining trade is grouped under Other economies.", left: "2%", top: "28.4%", width: "96%", height: "63.5%" },
-  { marker: "D", label: "Compare the full trade total reported for each stage.", left: "2%", top: "92%", width: "96%", height: "5.1%" },
+  { marker: "A", label: "Choose the year, material focus and reporting basis.", left: "45.57%", top: "1.98%", width: "52.33%", height: "6.61%" },
+  { marker: "B", label: "Read the chart from material scope through the five trade stages to end users.", left: "2.11%", top: "20.51%", width: "95.78%", height: "5.49%" },
+  { marker: "C", label: "Follow the named trading partners. The remaining trade appears under “Other economies”.", left: "2.11%", top: "26.54%", width: "95.78%", height: "64.18%" },
+  { marker: "D", label: "Compare the full trade total reported for each stage.", left: "2.11%", top: "91.55%", width: "95.78%", height: "7.60%" },
 ];
 
 const FILTER_DEFINITIONS = [{
@@ -147,36 +148,46 @@ function GuideSection({ id, title, intro, screenshot, alt, callouts, definitions
 }
 
 export default function HowToPage() {
+  useEffect(() => {
+    const showSection = () => {
+      const section = window.location.hash.split("/")[2];
+      if (section?.startsWith("guide-")) document.getElementById(section)?.scrollIntoView();
+    };
+    showSection();
+    window.addEventListener("hashchange", showSection);
+    return () => window.removeEventListener("hashchange", showSection);
+  }, []);
+
   return (
     <GuidanceShell footer="Sources: ITC Trade Map and United Nations Comtrade annual merchandise trade data.">
       <div className="page howto-page">
         <header className="howto-heading">
-          <h1>How to use the trade tools</h1>
+          <h1>How to use the explorer</h1>
           <p>
-            Use the Trade Flow Explorer to examine Asia-Pacific trade with worldwide
-            partners. Use the EV Value Chain to compare global trade across related
-            production stages.
+            Choose Transport products to compare Asia-Pacific imports and exports
+            with partners worldwide. Choose EV value chain to follow global trade
+            from minerals to electric vehicles.
           </p>
         </header>
 
         <nav className="howto-page-links" aria-label="How-to page sections">
-          <a href="#guide-snapshot">Trade snapshot</a>
-          <a href="#guide-trends">Change over time</a>
-          <a href="#guide-value-chain">EV Value Chain</a>
+          <a href="#/how-to/guide-snapshot">Trade snapshot</a>
+          <a href="#/how-to/guide-trends">Change over time</a>
+          <a href="#/how-to/guide-value-chain">EV value chain</a>
         </nav>
 
         <GuideSection
           title="Navigation and filters"
-          intro="Start by choosing the analysis and defining the trade you want to examine."
+          intro="Choose a vehicle, component or material and select the reporting economy."
           screenshot="navigation-and-filters.png"
-          alt="Trade tool navigation and filters"
+          alt="Transport products navigation and filters"
           callouts={NAVIGATION_CALLOUTS}
           definitions={FILTER_DEFINITIONS}
         >
           <p>
             Select a product, a full product group or a custom combination of compatible
-            HS codes. The selected economy and trade flow apply across the Trade
-            Flow Explorer. Clear the product selection to return to the no-data state,
+            HS codes. The selected economy and reporting basis apply to both Snapshot
+            and Trends. Clear the product selection to return to the no-data state,
             or use Reset to restore the default view.
           </p>
           <p>
@@ -234,7 +245,7 @@ export default function HowToPage() {
         <GuideSection
           id="guide-value-chain"
           tabSection
-          title="EV Value Chain"
+          title="EV value chain"
           intro="Use this view to compare leading trading economies across five groups of EV-related products."
           screenshot="ev-value-chain.png"
           alt="Electric-vehicle value-chain Sankey and controls"

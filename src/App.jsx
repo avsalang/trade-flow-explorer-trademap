@@ -1,4 +1,5 @@
-import { lazy, Suspense, useEffect, useState } from "react";
+import { lazy, Suspense, useEffect, useRef, useState } from "react";
+import { BookOpen, ChartNoAxesCombined, Info, Network, PanelLeftClose, PanelLeftOpen } from "lucide-react";
 
 const TradeExplorerApp = lazy(() => import("./TradeExplorerApp.jsx"));
 const EVValueChainApp = lazy(() => import("./EVValueChainOnlyApp.jsx"));
@@ -6,24 +7,10 @@ const AboutPage = lazy(() => import("./AboutPage.jsx"));
 const HowToPage = lazy(() => import("./HowToPage.jsx"));
 
 const MODULES = {
-  about: {
-    hash: "#/about",
-    title: "About",
-    utility: true,
-  },
-  howto: {
-    hash: "#/how-to",
-    title: "How to",
-    utility: true,
-  },
-  trade: {
-    hash: "#/trade-explorer",
-    title: "Trade Flow Explorer",
-  },
-  ev: {
-    hash: "#/ev-value-chain",
-    title: "EV Value Chain",
-  },
+  about: { hash: "#/about", title: "About", icon: Info },
+  howto: { hash: "#/how-to", title: "How to", icon: BookOpen },
+  trade: { hash: "#/trade-explorer", title: "Transport products", icon: ChartNoAxesCombined },
+  ev: { hash: "#/ev-value-chain", title: "EV value chain", icon: Network },
 };
 
 function moduleFromHash() {
@@ -35,12 +22,16 @@ function moduleFromHash() {
 }
 
 export default function App() {
+  const [collapsed, setCollapsed] = useState(false);
+  const contentRef = useRef(null);
   const [activeModule, setActiveModule] = useState(moduleFromHash);
 
   useEffect(() => {
     const handleHashChange = () => {
       setActiveModule(moduleFromHash());
-      window.scrollTo({ top: 0, behavior: "auto" });
+      if (!window.location.hash.startsWith("#/how-to/guide-")) {
+        contentRef.current?.scrollTo({ top: 0 });
+      }
     };
 
     if (!window.location.hash) {
@@ -52,43 +43,49 @@ export default function App() {
   }, []);
 
   useEffect(() => {
-    document.title = `${MODULES[activeModule].title} | ATO Trade Intelligence`;
+    document.title = `${MODULES[activeModule].title} | ATO Electric Vehicle International Trade Atlas`;
   }, [activeModule]);
 
-  const utilityModules = Object.entries(MODULES).filter(([, module]) => module.utility);
-  const toolModules = Object.entries(MODULES).filter(([, module]) => !module.utility);
-
-  const renderLinks = (modules) =>
-    modules.map(([key, module]) => {
-      const isActive = activeModule === key;
-      return (
-        <a
-          key={key}
-          className={`platform-sidebar__link${module.utility ? " platform-sidebar__link--utility" : ""}${isActive ? " active" : ""}`}
-          href={module.hash}
-          aria-current={isActive ? "page" : undefined}
-        >
-          <span>{module.title}</span>
-        </a>
-      );
-    });
-
   return (
-    <div className="platform-shell">
-      <aside className="platform-sidebar">
-        <div className="platform-sidebar__title">Trade tools</div>
-        <nav className="platform-sidebar__nav" aria-label="Trade intelligence pages">
-          <div className="platform-sidebar__utility">
-            {renderLinks(utilityModules)}
-          </div>
-          <div className="platform-sidebar__divider" aria-hidden="true" />
-          <div className="platform-sidebar__tools">
-            {renderLinks(toolModules)}
-          </div>
+    <div className={collapsed ? "platform-shell sidebar-collapsed" : "platform-shell"}>
+      <header className="masthead">
+        <div className="masthead-brand">
+          <img
+            src={`${import.meta.env.BASE_URL}ato-observatory-logo.svg`}
+            alt="Asian Transport Observatory"
+            width="178"
+            height="53"
+          />
+          <span>Electric Vehicle International Trade Atlas</span>
+        </div>
+      </header>
+      <aside className="sidebar">
+        <nav id="explorer-pages" aria-label="Explorer pages">
+          {Object.entries(MODULES).map(([key, module]) => (
+            <a
+              key={key}
+              href={module.hash}
+              title={module.title}
+              aria-current={activeModule === key ? "page" : undefined}
+            >
+              <module.icon size={18} strokeWidth={1.75} aria-hidden="true" />
+              <span>{module.title}</span>
+            </a>
+          ))}
         </nav>
+        <button
+          type="button"
+          aria-controls="explorer-pages"
+          aria-expanded={!collapsed}
+          title={collapsed ? "Expand sidebar" : "Collapse sidebar"}
+          onClick={() => setCollapsed(!collapsed)}
+        >
+          {collapsed ? <PanelLeftOpen size={18} /> : <PanelLeftClose size={18} />}
+          <span>{collapsed ? "Expand sidebar" : "Collapse sidebar"}</span>
+        </button>
       </aside>
 
-      <main className="platform-module">
+      <div ref={contentRef} className="platform-module">
         <Suspense
           fallback={
             <div className="platform-module-loading" role="status">
@@ -106,7 +103,7 @@ export default function App() {
             <TradeExplorerApp />
           )}
         </Suspense>
-      </main>
+      </div>
     </div>
   );
 }

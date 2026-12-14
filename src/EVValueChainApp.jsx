@@ -1395,9 +1395,9 @@ export function StageValueChainSection({ data }) {
       <header className="stage-overview-intro">
         <div>
           <h2 id="stage-overview-title">
-            EV Value Chain
+            EV value chain
           </h2>
-          <p>Global trade in selected products across five stages of the electric-vehicle value chain.</p>
+          <p>Global trade from mineral extraction to finished electric vehicles.</p>
         </div>
         <div className="stage-overview-controls">
           <label>

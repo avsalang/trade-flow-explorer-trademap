@@ -1,12 +1,19 @@
+@font-face {
+  font-family: Roboto;
+  src: url("/fonts/Roboto-Variable.ttf") format("truetype");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
 :root {
   font-family:
     "Roboto", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   color: #0f172a;
-  background: #f0f4f8;
+  background: #f5f7fa;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
-  --navy: #0d1b2a;
-  --blue: #2563eb;
+  --navy: #002060;
+  --blue: #164e9b;
   --slate-50: #f8fafc;
   --slate-100: #f1f5f9;
   --slate-200: #e2e8f0;
@@ -46,107 +53,117 @@ button {
 }
 
 .platform-shell {
-  display: flex;
-  width: 100%;
+  display: grid;
+  grid-template-columns: 216px minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr);
   height: 100dvh;
-  min-height: 100dvh;
-  flex-direction: row;
   overflow: hidden;
-  background: #f0f4f8;
 }
 
-.platform-sidebar {
-  display: flex;
-  width: 240px;
-  height: 100%;
-  flex: 0 0 240px;
-  flex-direction: column;
-  color: #fff;
-  background: #002147;
-  border-right: 1px solid rgba(255, 255, 255, .05);
+.masthead {
+  grid-column: 1 / -1;
+  padding: 10px 26px;
+  min-height: 78px;
+  color: var(--navy);
+  background: white;
+  border-bottom: 3px solid var(--navy);
 }
 
-.platform-sidebar__title {
+.masthead-brand {
   display: flex;
-  min-height: 88px;
   align-items: center;
-  padding: 20px;
-  border-bottom: 1px solid rgba(255, 255, 255, .1);
-  color: rgba(147, 197, 253, .82);
-  font-size: 16px;
-  font-weight: 700;
-  text-transform: uppercase;
-}
-
-.platform-sidebar__nav {
-  min-height: 0;
-  flex: 1;
-  padding: 13px 10px;
-  overflow-y: auto;
-}
-
-.platform-sidebar__utility,
-.platform-sidebar__tools {
-  display: flex;
-  flex-direction: column;
-}
-
-.platform-sidebar__divider {
-  height: 1px;
-  margin: 10px 12px 14px;
-  background: rgba(255, 255, 255, .14);
-}
-
-.platform-sidebar__link--utility span {
+  gap: 28px;
+  font-size: 18px;
   font-weight: 500;
 }
 
-.platform-sidebar__link {
+.masthead-brand img {
+  object-fit: contain;
+}
+
+.sidebar {
   display: flex;
-  min-height: 48px;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 18px 12px 12px;
+  overflow-y: auto;
+  background: #002147;
+  color: #d5e3f5;
+}
+
+.sidebar nav {
+  display: grid;
+  gap: 4px;
+}
+
+.sidebar a,
+.sidebar button {
+  position: relative;
+  display: flex;
   align-items: center;
-  padding: 11px 16px;
-  margin-bottom: 5px;
-  border: 1px solid transparent;
-  border-radius: 10px;
-  color: rgba(191, 219, 254, .78);
+  gap: 12px;
+  min-height: 44px;
+  padding: 10px 12px;
+  color: inherit;
+  background: transparent;
+  border-radius: 5px;
+  font-size: 14px;
+  font-weight: 500;
   text-decoration: none;
-  transition:
-    color 180ms ease,
-    background 180ms ease,
-    border-color 180ms ease;
+  cursor: pointer;
 }
 
-.platform-sidebar__link:hover {
-  color: #fff;
-  background: rgba(255, 255, 255, .06);
+.sidebar a[href="#/trade-explorer"] {
+  margin-top: 24px;
 }
 
-.platform-sidebar__link.active {
-  color: #fff;
-  border-color: rgba(255, 255, 255, .1);
-  background: rgba(255, 255, 255, .1);
-  box-shadow: 0 2px 8px rgba(0, 0, 0, .12);
+.sidebar a[href="#/trade-explorer"]::before {
+  content: "";
+  position: absolute;
+  inset: -15px 8px auto;
+  border-top: 1px solid #ffffff33;
 }
 
-.platform-sidebar__link span {
-  font-size: 16px;
-  font-weight: 600;
+.sidebar :is(a, button):hover {
+  color: white;
+  background: #ffffff12;
+}
+
+.sidebar :is(a, button):focus-visible {
+  outline: 2px solid #95c7ff;
+}
+
+.sidebar a[aria-current] {
+  color: white;
+  background: #ffffff20;
+  box-shadow: inset 3px 0 #8dc4ff;
+}
+
+@media (min-width: 1121px) {
+  .sidebar-collapsed {
+    grid-template-columns: 66px minmax(0, 1fr);
+  }
+
+  .sidebar-collapsed .sidebar span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
 }
 
 .platform-module {
-  width: 0;
-  min-height: 0;
   min-width: 0;
-  flex: 1 1 auto;
-  overflow-x: hidden;
-  overflow-y: auto;
+  min-height: 0;
+  overflow: auto;
   overscroll-behavior: contain;
 }
 
 .platform-module > .app-shell {
-  height: auto;
   min-height: 100%;
+  height: auto;
   overflow: visible;
 }
 
@@ -155,80 +172,75 @@ button {
   height: 100%;
   place-items: center;
   color: #475569;
-  background: #f0f4f8;
-  font-size: 13px;
-  font-weight: 700;
 }
 
 @media (max-width: 1120px) {
   .platform-shell {
-    flex-direction: column;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto minmax(0, 1fr);
   }
 
-  .platform-sidebar {
-    width: 100%;
-    height: auto;
-    flex: 0 0 auto;
-    border-right: 0;
+  .masthead {
+    min-height: 0;
+    padding: 8px 14px;
+    border: 0;
   }
 
-  .platform-sidebar__title {
+  .masthead-brand {
+    gap: 14px;
+    font-size: 16px;
+  }
+
+  .masthead-brand img {
+    width: 138px;
+    height: 41px;
+  }
+
+  .sidebar {
+    padding: 4px 10px;
+  }
+
+  .sidebar nav {
+    display: flex;
+  }
+
+  .sidebar a,
+  .sidebar a[href="#/trade-explorer"] {
+    margin: 0;
+    min-height: 36px;
+    padding: 8px 12px;
+    gap: 8px;
+  }
+
+  .sidebar a[href="#/trade-explorer"]::before,
+  .sidebar button {
     display: none;
   }
 
-  .platform-sidebar__nav {
-    display: flex;
-    width: 100%;
-    height: auto;
-    flex: 0 0 auto;
-    gap: 6px;
-    padding: 9px 12px;
-    overflow-x: auto;
-    overflow-y: hidden;
-    scroll-padding-inline: 12px;
-    scroll-snap-type: x proximity;
-    scrollbar-width: thin;
-    scrollbar-color: rgba(191, 219, 254, .65) transparent;
+  .sidebar a[aria-current] {
+    box-shadow: inset 0 -2px #8dc4ff;
+  }
+}
+
+@media (max-width: 580px) {
+  .masthead-brand {
+    font-size: 15px;
+    line-height: 1.2;
   }
 
-  .platform-sidebar__utility,
-  .platform-sidebar__tools {
-    flex: 0 0 auto;
-    flex-direction: row;
-    gap: 6px;
+  .sidebar nav {
+    justify-content: space-between;
   }
 
-  .platform-sidebar__divider {
-    width: 1px;
-    height: 30px;
-    flex: 0 0 1px;
-    margin: 5px 2px;
+  .sidebar a,
+  .sidebar a[href="#/trade-explorer"] {
+    padding: 6px 4px;
+    font-size: 13px;
+    text-align: center;
   }
 
-  .platform-sidebar__nav::-webkit-scrollbar {
-    height: 4px;
-  }
-
-  .platform-sidebar__nav::-webkit-scrollbar-thumb {
-    border-radius: 4px;
-    background: rgba(191, 219, 254, .65);
-  }
-
-  .platform-sidebar__link {
-    min-width: max-content;
-    min-height: 40px;
-    flex: 0 0 auto;
-    margin: 0;
-    padding: 9px 11px;
-    scroll-snap-align: center;
-  }
-
-  .platform-sidebar__link span {
-    font-size: 14px;
-  }
-
-  .platform-module {
-    width: 100%;
+  .sidebar svg {
+    display: none;
   }
 }
 
@@ -238,26 +250,23 @@ button {
   place-items: center;
   color: #334155;
   font-size: 14px;
-  background: #f0f4f8;
+  background: #f5f7fa;
 }
 
 /* About and how-to pages — aligned with the ATO e-mobility tool family. */
 .guidance-shell {
-  --navy: #0d2742;
-  --blue: #1769aa;
   --slate-900: #172033;
   --slate-700: #3d4b5f;
   --slate-600: #526176;
   --slate-500: #6e7d90;
   --slate-200: #dce4ec;
-  --slate-100: #edf2f6;
+  --slate-100: #f5f7fa;
   height: auto;
   min-height: 100%;
   overflow: visible;
 }
 
 .guidance-workspace {
-  min-height: calc(100dvh - var(--header-height));
   background: var(--slate-100);
 }
 
@@ -281,36 +290,21 @@ button {
 }
 
 .about-page {
-  width: min(1040px, calc(100% - 48px));
+  width: min(880px, calc(100% - 48px));
   padding: 32px 0;
 }
 
 .about-page > * + * {
-  margin-top: 32px;
+  margin-top: 20px;
 }
 
-.about-heading > span {
-  display: block;
-  color: #0369a1;
-  font-size: 12pt;
+.about-heading h1,
+.howto-heading h1 {
+  margin: 0;
+  color: var(--navy);
+  font-size: clamp(22px, 3vw, 26px);
   font-weight: 600;
-  line-height: 1.4;
-}
-
-.about-heading h1 {
-  margin: 8px 0 0;
-  color: #020617;
-  font-size: 30px;
-  font-weight: 650;
-  line-height: 1.25;
-}
-
-.about-heading p {
-  max-width: 760px;
-  margin: 12px 0 0;
-  color: var(--slate-600);
-  font-size: 12pt;
-  line-height: 1.75;
+  line-height: 1.3;
 }
 
 .about-panel {
@@ -325,10 +319,10 @@ button {
   margin-top: 32px;
 }
 
-.about-panel h3 {
-  margin: 0 0 16px;
-  color: var(--slate-900);
-  font-size: 20px;
+.about-panel h2 {
+  margin: 0 0 8px;
+  color: var(--navy);
+  font-size: 19px;
   font-weight: 600;
   line-height: 1.4;
 }
@@ -338,7 +332,7 @@ button {
   color: var(--slate-600);
   font-size: 12pt;
   line-height: 1.75;
-  text-align: justify;
+  text-align: left;
 }
 
 .about-panel p + p {
@@ -364,14 +358,6 @@ button {
 
 .howto-page > * + * {
   margin-top: 24px;
-}
-
-.howto-heading h1 {
-  margin: 0;
-  color: #020617;
-  font-size: 30px;
-  font-weight: 650;
-  line-height: 1.25;
 }
 
 .howto-heading p {
@@ -472,7 +458,7 @@ button {
   display: block;
   color: inherit;
   line-height: 1;
-  transform: translateY(-1px);
+  text-box: trim-both cap alphabetic;
 }
 
 .howto-figure figcaption {
@@ -482,7 +468,7 @@ button {
   margin-top: 16px;
 }
 
-.howto-figure figcaption span {
+.howto-figure figcaption > span {
   display: grid;
   grid-template-columns: 27px minmax(0, 1fr);
   gap: 8px;
@@ -493,8 +479,8 @@ button {
 }
 
 .howto-figure figcaption b {
-  width: 25px;
-  height: 25px;
+  width: 26px;
+  height: 26px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -624,10 +610,6 @@ button {
     padding: 18px;
   }
 
-  .about-panel p {
-    text-align: left;
-  }
-
   .howto-page {
     width: calc(100% - 24px);
     padding: 24px 0 36px;
@@ -643,14 +625,12 @@ button {
   }
 
   .howto-highlight {
-    border-width: 2px;
+    border-width: 1px;
   }
 
-  .howto-highlight b {
-    top: -12px;
-    left: -12px;
-    width: 25px;
-    height: 25px;
+  .kpi-card:has(.kpi-info-button) > span {
+    display: block;
+    padding-right: 110px;
   }
 
   .howto-definition-group dl > div {
@@ -670,26 +650,25 @@ button {
 }
 
 .app-shell {
-  --header-height: 88px;
+  --header-height: 78px;
   --filter-height: 72px;
   display: flex;
   height: 100dvh;
   flex-direction: column;
   min-height: 100dvh;
   overflow: hidden;
-  background: #f0f4f8;
+  background: #f5f7fa;
 }
 
 /* Standalone EV value-chain section */
 .stage-overview-section {
   position: relative;
   margin-top: 72px;
-  padding: 40px 30px 30px;
+  padding: 22px;
   overflow: hidden;
-  border: 1px solid #bfd7df;
-  border-radius: 18px;
+  border: 1px solid var(--slate-200);
+  border-radius: 6px;
   background: #fff;
-  box-shadow: 0 14px 34px rgba(15, 23, 42, .08);
 }
 
 .ev-chain-only-shell {
@@ -700,7 +679,7 @@ button {
 
 .ev-chain-only-workspace {
   min-height: calc(100dvh - var(--header-height));
-  background: #f0f4f8;
+  background: #f5f7fa;
 }
 
 .ev-chain-only-content {
@@ -740,10 +719,10 @@ button {
 
 .stage-overview-intro h2 {
   margin: 0;
-  color: #0f172a;
-  font-size: clamp(26px, 2.5vw, 38px);
-  line-height: 1.12;
-  letter-spacing: -.035em;
+  color: var(--navy);
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1.25;
 }
 
 .stage-overview-intro p {
@@ -798,11 +777,10 @@ button {
 .stage-method-note {
   margin-bottom: 16px;
   padding: 12px 15px;
-  border: 1px solid #c7dce3;
-  border-radius: 9px;
-  color: #3f5864;
-  background: rgba(255, 255, 255, .72);
-  font-size: 12px;
+  border-radius: 5px;
+  color: #48566a;
+  background: #f5f7fa;
+  font-size: 14px;
   line-height: 1.55;
 }
 
@@ -1102,7 +1080,7 @@ button {
 
 .filter-bar {
   position: sticky;
-  top: var(--header-height);
+  top: 0;
   z-index: 8;
   display: flex;
   align-items: center;
@@ -1213,9 +1191,9 @@ button {
 }
 
 .segment--active {
-  color: #1d4ed8;
-  background: #fff;
-  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.1);
+  color: var(--navy);
+  background: white;
+  box-shadow: 0 1px 3px #00206024;
 }
 
 .reset-button {
@@ -1775,7 +1753,7 @@ button {
   }
 
   .filter-bar {
-    top: var(--header-height);
+    top: 0;
     min-height: var(--filter-height);
     overflow-x: auto;
   }
@@ -2907,9 +2885,11 @@ body {
     height: auto;
     min-height: calc(100dvh - var(--header-height) - var(--filter-height));
   }
+}
 
+@media (max-width: 1300px) {
   .two-column-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
@@ -3699,16 +3679,6 @@ body {
   gap: 12px;
 }
 
-.filter-section__label {
-  width: 96px;
-  flex: 0 0 96px;
-  color: var(--slate-500);
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-}
-
 .filter-section--scope .product-multiselect {
   width: auto;
   min-width: 280px;
@@ -3868,11 +3838,6 @@ body {
 
   .filter-section {
     flex-wrap: wrap;
-  }
-
-  .filter-section__label {
-    width: 100%;
-    flex-basis: 100%;
   }
 
   .filter-section--scope .product-multiselect {
@@ -4823,7 +4788,7 @@ body {
   }
 }
 
-/* 12pt minimum text and the Transport Project Sankey implementation */
+/* Dashboard typography and the Transport Project Sankey */
 .app-shell {
   --filter-height: 92px;
 }
@@ -4842,8 +4807,13 @@ body {
     dt,
     dd
   ) {
-  font-size: 16px !important;
+  font-size: 14px;
   line-height: 1.45;
+}
+
+.guidance-shell :is(.about-panel, .howto-heading, .howto-reading-guide) p {
+  font-size: 16px;
+  line-height: 1.65;
 }
 
 .application-loading,
@@ -4890,20 +4860,22 @@ body {
 }
 
 .page-header {
-  min-height: 56px;
+  min-height: 0;
 }
 
 .page-header h1 {
-  font-size: 32px;
+  color: var(--navy);
+  letter-spacing: normal;
+  font-size: 24px;
 }
 
 .kpi-card {
-  min-height: 152px;
-  padding: 22px;
+  min-height: 0;
+  padding: 16px 18px;
 }
 
 .kpi-card > strong {
-  font-size: 36px !important;
+  font-size: 30px !important;
   line-height: 1.05;
 }
 
@@ -5222,7 +5194,7 @@ body {
   }
 
   .page-header h1 {
-    font-size: 27px;
+    font-size: 21px;
   }
 
   .kpi-card {

@@ -30,24 +30,13 @@ export default function EVValueChainOnlyApp() {
 
   return (
     <div className="app-shell ev-chain-only-shell">
-      <header className="top-header">
-        <div className="top-header-content">
-          <div className="top-header-logo">
-            <img
-              src={assetUrl("ato-observatory-logo.svg")}
-              alt="Asian Transport Observatory"
-            />
-          </div>
-        </div>
-      </header>
-
       <main className="ev-chain-only-workspace">
         <div className="ev-chain-only-content">
           <StageValueChainSection data={dataset} />
           <footer className="page-footer">
             <div>
               <strong>Asian Transport Observatory</strong>
-              <span>EV Value Chain</span>
+              <span>EV value chain</span>
             </div>
             <p>
               Source: UN Comtrade annual bilateral trade data, 2022–2024.
