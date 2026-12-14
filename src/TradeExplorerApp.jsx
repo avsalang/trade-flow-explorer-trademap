@@ -1,3 +1,4 @@
+import PlatformHeader from "./PlatformHeader.jsx";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import * as maplibregl from "maplibre-gl";
 import maplibreWorkerUrl from "maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url";
@@ -2966,16 +2967,7 @@ export default function TradeExplorerApp() {
 
   return (
     <div className="app-shell">
-      <header className="top-header">
-        <div className="top-header-content">
-          <div className="top-header-logo">
-            <img
-              src={assetUrl("ato-observatory-logo.svg")}
-              alt="Asian Transport Observatory"
-            />
-          </div>
-        </div>
-      </header>
+      <PlatformHeader />
 
       <main className="workspace">
         <section
@@ -3506,15 +3498,6 @@ export default function TradeExplorerApp() {
             <div className="empty-state">No trend data available.</div>
             )}
           </div>
-
-          <footer className="page-footer">
-            <div>
-              <strong>Asian Transport Observatory</strong>
-              <span>
-                Source: {dataset.meta?.source || "ITC Trade Map"}. Annual {reportingMode} by Asia-Pacific reporting economies with worldwide partners, in current US$. Direct and mirror estimates are identified in the route table.
-              </span>
-            </div>
-          </footer>
           </>
           )}
         </div>

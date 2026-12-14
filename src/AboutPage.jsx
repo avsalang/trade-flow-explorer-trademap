@@ -19,10 +19,10 @@ function ExternalLink({ href, children }) {
 
 export default function AboutPage() {
   return (
-    <GuidanceShell footer="Sources: ITC Trade Map and United Nations Comtrade annual merchandise trade data.">
+    <GuidanceShell>
       <div className="page about-page">
         <header className="about-heading">
-          <h1>ATO Electric Vehicle International Trade Atlas</h1>
+          <h1>About EVITA</h1>
         </header>
 
         <article className="about-panel">

@@ -265,10 +265,6 @@ button {
   width: 100%;
 }
 
-.guidance-footer {
-  margin-top: 12px;
-}
-
 .page {
   width: min(1540px, 100%);
   min-height: calc(100vh - 230px);
@@ -739,10 +735,6 @@ button {
   margin-top: 0;
 }
 
-.ev-chain-only-content .page-footer {
-  margin-top: 24px;
-}
-
 .stage-overview-intro {
   display: flex;
   align-items: flex-end;
@@ -1103,6 +1095,14 @@ button {
   min-width: 0;
   align-items: center;
   gap: 20px;
+}
+
+.top-header .platform-title {
+  color: #002147;
+  font-size: clamp(17px, 1.5vw, 20px);
+  font-weight: 600;
+  line-height: 1.25;
+  text-wrap: balance;
 }
 
 .top-header-logo {
@@ -2140,15 +2140,18 @@ button {
   }
 
   .top-header-content {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 8px;
+    gap: 12px;
   }
 
   .top-header-logo {
-    width: 160px;
+    min-width: 0;
+    flex-basis: clamp(108px, 31vw, 150px);
     height: 48px;
-    flex-basis: 48px;
+  }
+
+  .top-header .platform-title {
+    font-size: 15px;
+    line-height: 1.2;
   }
 }
 
@@ -2858,39 +2861,6 @@ body {
   font-size: 10px;
 }
 
-.page-footer {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 30px;
-  padding: 22px 4px 4px;
-  color: var(--slate-500);
-  border-top: 1px solid var(--slate-200);
-}
-
-.page-footer strong,
-.page-footer span {
-  display: block;
-}
-
-.page-footer strong {
-  color: #002b6c;
-  font-size: 11px;
-}
-
-.page-footer span {
-  margin-top: 4px;
-  font-size: 9px;
-}
-
-.page-footer p {
-  max-width: 580px;
-  margin: 0;
-  font-size: 9px;
-  line-height: 1.5;
-  text-align: right;
-}
-
 @media (max-width: 1080px) {
   .select-wrap--product {
     width: 330px;
@@ -3000,14 +2970,6 @@ body {
 
   .ranking-track {
     display: none;
-  }
-
-  .page-footer {
-    flex-direction: column;
-  }
-
-  .page-footer p {
-    text-align: left;
   }
 }
 
@@ -3482,15 +3444,6 @@ body {
 
 .empty-state {
   font-size: 13px;
-}
-
-.page-footer strong {
-  font-size: 13px;
-}
-
-.page-footer span,
-.page-footer p {
-  font-size: 11px;
 }
 
 @media (max-width: 1080px) {
@@ -5067,10 +5020,6 @@ body {
 .route-table th,
 .route-table td {
   padding: 14px;
-}
-
-.page-footer {
-  gap: 36px;
 }
 
 @media (max-width: 1080px) {

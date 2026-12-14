@@ -1,4 +1,5 @@
 import { lazy, Suspense, useEffect, useState } from "react";
+import { PLATFORM_TITLE } from "./PlatformHeader.jsx";
 
 const TradeExplorerApp = lazy(() => import("./TradeExplorerApp.jsx"));
 const EVValueChainApp = lazy(() => import("./EVValueChainOnlyApp.jsx"));
@@ -52,7 +53,7 @@ export default function App() {
   }, []);
 
   useEffect(() => {
-    document.title = `${MODULES[activeModule].title} | ATO Trade Intelligence`;
+    document.title = `${MODULES[activeModule].title} | ATO ${PLATFORM_TITLE}`;
   }, [activeModule]);
 
   const utilityModules = Object.entries(MODULES).filter(([, module]) => module.utility);
@@ -76,8 +77,8 @@ export default function App() {
   return (
     <div className="platform-shell">
       <aside className="platform-sidebar">
-        <div className="platform-sidebar__title">Trade tools</div>
-        <nav className="platform-sidebar__nav" aria-label="Trade intelligence pages">
+        <div className="platform-sidebar__title">EVITA</div>
+        <nav className="platform-sidebar__nav" aria-label="EVITA pages">
           <div className="platform-sidebar__utility">
             {renderLinks(utilityModules)}
           </div>

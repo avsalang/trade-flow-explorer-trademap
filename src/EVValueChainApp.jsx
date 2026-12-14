@@ -1,3 +1,4 @@
+import PlatformHeader from "./PlatformHeader.jsx";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import * as maplibregl from "maplibre-gl";
 import { ResponsiveContainer, Sankey } from "recharts";
@@ -1526,7 +1527,7 @@ export function StageValueChainSection({ data }) {
             </div>
           </div>
         </div>
-        <footer className="stage-chain-footer">
+        <div className="stage-chain-footer" role="group" aria-label="Trade totals by stage">
           <span>
             Band width: share of stage {reportingNoun} · Values: current US$
           </span>
@@ -1539,7 +1540,7 @@ export function StageValueChainSection({ data }) {
               </span>
             ))}
           </div>
-        </footer>
+        </div>
       </article>
     </section>
   );
@@ -2106,16 +2107,7 @@ export default function EVValueChainApp() {
 
   return (
     <div className="app-shell">
-      <header className="top-header">
-        <div className="top-header-content">
-          <div className="top-header-logo">
-            <img
-              src={assetUrl("ato-observatory-logo.svg")}
-              alt="Asian Transport Observatory"
-            />
-          </div>
-        </div>
-      </header>
+      <PlatformHeader />
 
       <main className="workspace">
         <section className="filter-bar" aria-label="Trade dashboard filters">
@@ -2440,20 +2432,6 @@ export default function EVValueChainApp() {
           </div>
 
           <StageValueChainSection data={stageDataset} />
-
-          <footer className="page-footer">
-            <div>
-              <strong>Asian Transport Observatory</strong>
-              <span>
-                Source: UN Comtrade API · importer-reported values in current
-                US$
-              </span>
-            </div>
-            <p>
-              Missing observations are not treated as zero. “Exports” refer
-              only to supplier shipments into covered importing markets.
-            </p>
-          </footer>
         </div>
       </main>
     </div>
