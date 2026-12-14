@@ -1,4 +1,4 @@
-export const PLATFORM_TITLE = "Electric Vehicle International Trade Atlas";
+export const PLATFORM_TITLE = "Electric Vehicle International Trade Atlas (EVITA)";
 
 export default function PlatformHeader() {
   return (

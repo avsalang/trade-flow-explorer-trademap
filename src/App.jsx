@@ -53,7 +53,7 @@ export default function App() {
   }, []);
 
   useEffect(() => {
-    document.title = `${MODULES[activeModule].title} | ATO ${PLATFORM_TITLE}`;
+    document.title = `${MODULES[activeModule].title} | ${PLATFORM_TITLE}`;
   }, [activeModule]);
 
   const utilityModules = Object.entries(MODULES).filter(([, module]) => module.utility);
@@ -77,7 +77,6 @@ export default function App() {
   return (
     <div className="platform-shell">
       <aside className="platform-sidebar">
-        <div className="platform-sidebar__title">EVITA</div>
         <nav className="platform-sidebar__nav" aria-label="EVITA pages">
           <div className="platform-sidebar__utility">
             {renderLinks(utilityModules)}

@@ -43,7 +43,7 @@ jobs:
       - name: Check out sidebar-preview
         uses: actions/checkout@v4
         with:
-          ref: 9f3d238637d070c9be38c7efbec271e43452db7f
+          ref: 08d0f6174adc5d94b48154ba900c4eab55a50c1e
           path: preview-source
           persist-credentials: false
 

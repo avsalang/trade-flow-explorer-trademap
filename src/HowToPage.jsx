@@ -56,7 +56,7 @@ function DefinitionGroups({ groups }) {
 }
 
 const NAVIGATION_CALLOUTS = [
-  { marker: "A", label: "Switch between Trade Flow Explorer and EV Value Chain.", left: "0.49%", top: "43.05%", width: "15.63%", height: "20.11%" },
+  { marker: "A", label: "Switch between Trade Flow Explorer and EV Value Chain.", left: "0.49%", top: "26.50%", width: "15.63%", height: "20.11%" },
   { marker: "B", label: "Select a product, product group or combination of compatible HS codes.", left: "25.49%", top: "18.42%", width: "31.73%", height: "12.78%" },
   { marker: "C", label: "Choose an Asia-Pacific reporting economy and whether the importer or exporter reported the trade.", left: "57.63%", top: "18.42%", width: "41.05%", height: "12.78%" },
   { marker: "D", label: "Choose a snapshot year or a trend period. Route limits apply to the map and table.", left: "25.49%", top: "33.08%", width: "55.72%", height: "11.65%" },
