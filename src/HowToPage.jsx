@@ -77,10 +77,10 @@ const TRENDS_CALLOUTS = [
 ];
 
 const VALUE_CHAIN_CALLOUTS = [
-  { marker: "A", label: "Choose the year, material focus and reporting basis.", left: "45.57%", top: "1.98%", width: "52.33%", height: "6.61%" },
-  { marker: "B", label: "Read the chart from material scope through the five trade stages to end users.", left: "2.11%", top: "20.51%", width: "95.78%", height: "5.49%" },
-  { marker: "C", label: "Follow the named trading partners. The remaining trade appears under “Other economies”.", left: "2.11%", top: "26.54%", width: "95.78%", height: "64.18%" },
-  { marker: "D", label: "Compare the full trade total reported for each stage.", left: "2.11%", top: "91.55%", width: "95.78%", height: "7.60%" },
+  { marker: "A", label: "Choose the year, material focus and reporting basis.", left: "45.57%", top: "1.99%", width: "52.33%", height: "5.68%" },
+  { marker: "B", label: "Read the chart from material scope through the five trade stages to end users.", left: "2.11%", top: "20.01%", width: "95.78%", height: "5.49%" },
+  { marker: "C", label: "Follow the named trading partners. The remaining trade appears under “Other economies”.", left: "2.11%", top: "26.05%", width: "95.78%", height: "64.54%" },
+  { marker: "D", label: "Compare the full trade total reported for each stage.", left: "2.11%", top: "91.45%", width: "95.78%", height: "7.60%" },
 ];
 
 const FILTER_DEFINITIONS = [{

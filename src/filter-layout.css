@@ -386,16 +386,14 @@
   box-shadow: none;
 }
 
-.filter-bar :is(.select-wrap, .product-multiselect > summary, .mobile-filter-summary),
-.stage-overview-controls select {
+.filter-bar :is(.select-wrap, .product-multiselect > summary, .mobile-filter-summary) {
   border: 1px solid #b7c4d2;
   border-radius: 3px;
   box-shadow: none;
   background: white;
 }
 
-.filter-bar :is(.select-wrap, .product-multiselect > summary):hover,
-.stage-overview-controls select:hover {
+.filter-bar :is(.select-wrap, .product-multiselect > summary):hover {
   border-color: var(--action);
 }
 
@@ -547,6 +545,7 @@
 }
 
 .filter-bar .select-wrap > span,
+.stage-overview-controls label,
 .filter-bar .product-multiselect > summary small {
   font-size: 12px;
   line-height: 15px;
@@ -555,7 +554,7 @@
   letter-spacing: 0;
 }
 
-.filter-bar .select-wrap select,
+:is(.filter-bar .select-wrap, .stage-overview-controls) select,
 .filter-bar .product-multiselect > summary strong {
   display: block;
   width: 100%;
@@ -568,15 +567,16 @@
   border-radius: 3px;
 }
 
-.filter-bar .select-wrap select:focus-visible {
+:is(.filter-bar .select-wrap, .stage-overview-controls) select:focus-visible {
   outline-offset: 0;
 }
 
-.filter-bar .select-wrap select:hover,
+:is(.filter-bar .select-wrap, .stage-overview-controls) select:hover,
 .filter-bar .product-multiselect > summary:hover strong {
   border-color: var(--action);
 }
 
+.stage-overview-controls svg,
 .filter-bar .filter-section .select-wrap svg,
 .filter-bar .product-multiselect > summary svg {
   position: absolute;
@@ -588,7 +588,7 @@
 }
 
 /* Keep the existing single-select controls and the product menu visually aligned. */
-.filter-bar .select-wrap select {
+:is(.filter-bar .select-wrap, .stage-overview-controls) select {
   cursor: pointer;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -596,22 +596,22 @@
 }
 
 @supports (appearance: base-select) {
-  .filter-bar .select-wrap select,
-  .filter-bar .select-wrap select::picker(select) {
+  :is(.filter-bar .select-wrap, .stage-overview-controls) select,
+  :is(.filter-bar .select-wrap, .stage-overview-controls) select::picker(select) {
     appearance: base-select;
   }
 
-  .filter-bar .select-wrap select::picker-icon,
-  .filter-bar .select-wrap option::checkmark {
+  :is(.filter-bar .select-wrap, .stage-overview-controls) select::picker-icon,
+  :is(.filter-bar .select-wrap, .stage-overview-controls) option::checkmark {
     display: none;
   }
 
-  .filter-bar .select-wrap select:open,
+  :is(.filter-bar .select-wrap, .stage-overview-controls) select:open,
   .filter-bar .product-multiselect[open] > summary strong {
     border-color: var(--action);
   }
 
-  .filter-bar .select-wrap select::picker(select) {
+  :is(.filter-bar .select-wrap, .stage-overview-controls) select::picker(select) {
     margin-block: 8px;
     width: anchor-size(width);
     max-width: calc(100vw - 32px);
@@ -627,7 +627,7 @@
     overflow-y: auto;
   }
 
-  .filter-bar .select-wrap option {
+  :is(.filter-bar .select-wrap, .stage-overview-controls) option {
     display: block;
     padding: 8px 10px;
     border-radius: 7px;
@@ -637,22 +637,22 @@
     cursor: pointer;
   }
 
-  .filter-bar .select-wrap option:checked {
+  :is(.filter-bar .select-wrap, .stage-overview-controls) option:checked {
     background: #e7f0f9;
     color: var(--navy);
     font-weight: 700;
   }
 
-  .filter-bar .select-wrap option:enabled:not(:checked):hover {
+  :is(.filter-bar .select-wrap, .stage-overview-controls) option:enabled:not(:checked):hover {
     background: #f3f6fa;
   }
 
-  .filter-bar .select-wrap option:focus-visible {
+  :is(.filter-bar .select-wrap, .stage-overview-controls) option:focus-visible {
     outline: 2px solid var(--action);
     outline-offset: -2px;
   }
 
-  .filter-bar .select-wrap option:disabled {
+  :is(.filter-bar .select-wrap, .stage-overview-controls) option:disabled {
     color: var(--slate-500);
     cursor: default;
   }
@@ -921,11 +921,12 @@
   container-type: inline-size;
 }
 
-.stage-overview-intro { align-items: start; gap: 20px; }
+.stage-overview-intro { gap: 20px; }
+@media (min-width: 901px) {
+  .stage-overview-intro { align-items: start; }
+}
 .stage-overview-intro p { margin-top: 6px; }
-.stage-overview-controls label { color: var(--muted); font-weight: 500; }
-.stage-overview-controls select { height: 38px; }
-.stage-overview-controls svg { bottom: 12px; }
+.stage-overview-controls label { gap: 3px; }
 
 .stage-method-note {
   padding: 14px 0;
